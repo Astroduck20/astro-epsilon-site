@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro — Human-Centered AI Governance | Epsilon Labs LLC</title>
+  <meta name="description" content="Astro is an AI governance platform in private development by Epsilon Labs LLC (Florida), built for SMB operations, IT, and AI leads with human approval routing and audit trails.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://astroduck20.github.io/astro-epsilon-site/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Astro — Epsilon Labs LLC">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Astro — Human-Centered AI Governance | Epsilon Labs LLC">
+  <meta property="og:description" content="Astro is an AI governance platform in private development by Epsilon Labs LLC (Florida), built for SMB operations, IT, and AI leads with human approval routing and audit trails.">
+  <meta property="og:url" content="https://astroduck20.github.io/astro-epsilon-site/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Astro — Human-Centered AI Governance | Epsilon Labs LLC">
+  <meta name="twitter:description" content="Astro is an AI governance platform in private development by Epsilon Labs LLC (Florida), built for SMB operations, IT, and AI leads with human approval routing and audit trails.">
+
+  <meta name="theme-color" content="#0F4C5C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F4C5C'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23F8F7F4' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F8F7F4'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Epsilon Labs LLC",
+    "legalName": "Epsilon Labs LLC",
+    "url": "https://astroduck20.github.io/astro-epsilon-site/",
+    "description": "Epsilon Labs LLC is a solo-founded Florida company in private development building Astro, an AI governance platform that keeps a human at the center with approval routing and audit trails for operations, IT, and AI leads at SMBs.",
+    "foundingDate": "2026-06",
+    "email": "mailto:miguel.hidalgo.marketing@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "FL",
+      "addressCountry": "US"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "general inquiries and waitlist",
+      "email": "mailto:miguel.hidalgo.marketing@gmail.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EEE9;
+      --text: #161B22;
+      --text-muted: #46505D;
+      --accent: #0F4C5C;
+      --accent-hover: #0A3743;
+      --accent-tint: #E8F1F3;
+      --border: #D5D2CA;
+      --border-input: #5E6773;
+      --error: #9E1C1C;
+      --error-bg: #FDF2F2;
+      --success: #14532D;
+      --success-bg: #F0FDF4;
+      --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --radius: 8px;
+      --radius-sm: 6px;
+      --shadow-card: 0 1px 2px rgba(22, 27, 34, 0.05), 0 8px 24px rgba(22, 27, 34, 0.04);
+      --container: 68rem;
+      --gutter: clamp(1.125rem, 4vw, 2.25rem);
+      --section-pad: clamp(3.25rem, 7vw, 5.5rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 100%;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    main:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      padding: 0.875rem 1.25rem;
+      min-height: 44px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: 0 0 var(--radius-sm) 0;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      position: fixed;
+      left: 0.5rem;
+      top: 0.5rem;
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px #FFFFFF;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Header (non-sticky so focus is never obscured) */
+    .site-header {
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding-block: 1.125rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text);
+      text-decoration: none;
+      min-height: 44px;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.625rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .site-nav a:hover {
+      background-color: var(--surface-subtle);
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Typography */
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-serif);
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.125rem, 5vw, 3.375rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 0.625rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      max-width: 65ch;
+      color: var(--text);
+      font-size: 1.03125rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      max-width: none;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 1.0625rem;
+      margin-bottom: 2.25rem;
+      max-width: 60ch;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--section-pad);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section--subtle {
+      background-color: var(--surface-subtle);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.5rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 3.75rem);
+      align-items: start;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+
+    .btn--secondary {
+      background-color: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn--secondary:hover {
+      background-color: var(--accent-tint);
+      color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Editorial Workflow Companion Card */
+    .workflow-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.375rem, 3vw, 1.875rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .workflow-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workflow-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .workflow-step {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.875rem;
+      padding-block: 0.875rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workflow-step:first-child {
+      padding-top: 0;
+    }
+
+    .workflow-step:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .workflow-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background-color: var(--accent-tint);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .workflow-step strong {
+      display: block;
+      font-size: 0.96875rem;
+      color: var(--text);
+      margin-bottom: 0.125rem;
+    }
+
+    .workflow-step span {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .workflow-caption {
+      margin-top: 1.125rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: none;
+    }
+
+    /* Overview Cards */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.625rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillar-index {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-card p {
+      font-size: 0.96875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* About / Entity Details */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: start;
+    }
+
+    .entity-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .facts-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .facts-row {
+      display: grid;
+      grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+      gap: 0.375rem 1rem;
+      padding-block: 0.8125rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts-row:first-child {
+      padding-top: 0;
+    }
+
+    .facts-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .facts-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .facts-row dd {
+      margin: 0;
+      font-size: 0.96875rem;
+      font-weight: 500;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    /* Proof of Work */
+    .proof-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3.5vw, 2.25rem);
+      box-shadow: var(--shadow-card);
+      max-width: 48rem;
+    }
+
+    .proof-card p {
+      color: var(--text-muted);
+    }
+
+    .proof-card .proof-lead {
+      color: var(--text);
+      font-size: 1.0625rem;
+    }
+
+    .proof-action {
+      margin-top: 1.375rem;
+    }
+
+    /* Waitlist Form */
+    .waitlist-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: start;
+    }
+
+    .notice-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.125rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .notice-box strong {
+      color: var(--text);
+    }
+
+    .form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3.5vw, 2rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.375rem;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.6875rem 0.875rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .field textarea {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    .field input:hover,
+    .field textarea:hover {
+      border-color: var(--accent);
+    }
+
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .field-error {
+      display: block;
+      margin-top: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error);
+      min-height: 0;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.875rem 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-status {
+      margin-top: 1.125rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .form-status:empty {
+      display: none;
+    }
+
+    .form-status--success {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .form-status--error {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .form-status a {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    .fallback-note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: none;
+    }
+
+    /* Privacy & Accessibility lists */
+    .policy-list {
+      margin: 1rem 0 0;
+      padding-left: 1.25rem;
+      max-width: 65ch;
+    }
+
+    .policy-list li {
+      margin-bottom: 0.625rem;
+      color: var(--text-muted);
+    }
+
+    .policy-list li strong {
+      color: var(--text);
+    }
+
+    .policy-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .two-col-policies {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: start;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg);
+      padding-block: 2.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+    }
+
+    .footer-meta p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      max-width: none;
+    }
+
+    .footer-meta .footer-entity {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .split-layout,
+      .waitlist-layout,
+      .two-col-policies {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pillars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .facts-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
+
+      .site-nav ul {
+        gap: 0.125rem 0.25rem;
+      }
+
+      .site-nav a {
+        padding-inline: 0.5rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Windows High Contrast / Forced Colors */
+    @media (forced-colors: active) {
+      .workflow-card,
+      .pillar-card,
+      .entity-panel,
+      .proof-card,
+      .form-card,
+      .notice-box,
+      .btn {
+        border: 1px solid CanvasText;
+      }
+
+      :focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header id="top" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Astro by Epsilon Labs LLC — back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="6" fill="#0F4C5C"></rect>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#F8F7F4" stroke-width="2"></circle>
+          <circle cx="16" cy="16" r="3" fill="#F8F7F4"></circle>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Astro</span>
+          <span class="brand-sub">Epsilon Labs LLC</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#proof-of-work">Proof of work</a></li>
+          <li><a href="#waitlist">Waitlist</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#accessibility">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Epsilon Labs LLC &middot; Private Development</p>
+          <h1 id="hero-heading">AI governance that keeps a human at the center.</h1>
+          <p class="hero-lead">
+            Astro is an AI governance platform currently in private development by Epsilon Labs LLC.
+            It is being built to give operations, IT, and AI leads at small and midsize businesses
+            structured approval routing and a clear audit trail without removing human judgment.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
+            <a class="btn btn--secondary" href="#overview">What Astro is built to do</a>
+          </div>
+        </div>
+
+        <aside class="workflow-card" aria-label="Conceptual governance workflow">
+          <div class="workflow-title">Conceptual Workflow</div>
+          <ol class="workflow-list">
+            <li class="workflow-step">
+              <span class="workflow-num" aria-hidden="true">1</span>
+              <div>
+                <strong>AI action proposed</strong>
+                <span>An AI-assisted change or workflow step enters review before moving forward.</span>
+              </div>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-num" aria-hidden="true">2</span>
+              <div>
+                <strong>Approval routing</strong>
+                <span>The request is directed to the designated operations, IT, or AI lead.</span>
+              </div>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-num" aria-hidden="true">3</span>
+              <div>
+                <strong>Human decision</strong>
+                <span>A responsible person reviews context and approves, pauses, or declines.</span>
+              </div>
+            </li>
+            <li class="workflow-step">
+              <span class="workflow-num" aria-hidden="true">4</span>
+              <div>
+                <strong>Audit trail</strong>
+                <span>The routing path and decision context are retained as a reviewable record.</span>
+              </div>
+            </li>
+          </ol>
+          <p class="workflow-caption">
+            Illustrative workflow concept representing the design focus of Astro while in private development.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="overview" class="section section--subtle" aria-labelledby="overview-heading">
+      <div class="container">
+        <p class="eyebrow">Product Direction</p>
+        <h2 id="overview-heading">What Astro is being built to do</h2>
+        <p class="section-intro">
+          Small and midsize teams adopting AI need practical oversight before they need sprawling enterprise bureaucracy.
+          Astro focuses on three core foundations while in private development.
+        </p>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <p class="pillar-index" aria-hidden="true">01</p>
+            <h3>Human approval</h3>
+            <p>
+              Approval routing designed to keep accountable people in the decision loop.
+              Rather than treating oversight as an afterthought, Astro centers human review
+              around AI workflows that affect teams and operations.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <p class="pillar-index" aria-hidden="true">02</p>
+            <h3>Audit trail</h3>
+            <p>
+              A clear, reviewable record covering proposals, approval routing, and human
+              decisions so leaders can understand what was reviewed, when, and by whom
+              as governance expectations evolve.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <p class="pillar-index" aria-hidden="true">03</p>
+            <h3>Lean teams</h3>
+            <p>
+              Scoped specifically for operations, IT, and AI leads at small and midsize
+              businesses who carry real oversight responsibility without dedicated
+              large-enterprise governance departments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container split-layout">
+        <div>
+          <p class="eyebrow">Entity &amp; Status</p>
+          <h2 id="about-heading">About Epsilon Labs LLC</h2>
+          <p>
+            Epsilon Labs LLC is a Florida limited liability company formed in June 2026 to develop
+            Astro. The company is solo-founded, pre-revenue, and operating in private development.
+          </p>
+          <p>
+            This site intentionally states only verified current facts. Astro is not yet generally
+            available, and this page makes no claims of external adoption, commercial results, or
+            third-party endorsements.
+          </p>
+        </div>
+
+        <div class="entity-panel">
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>Legal entity</dt>
+              <dd>Epsilon Labs LLC</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Jurisdiction</dt>
+              <dd>Florida, United States</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Formed</dt>
+              <dd>June 2026</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Team</dt>
+              <dd>Solo founder</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Commercial stage</dt>
+              <dd>Pre-revenue</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Product status</dt>
+              <dd>Private development</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Contact</dt>
+              <dd>
+                <a href="mailto:miguel.hidalgo.marketing@gmail.com">miguel.hidalgo.marketing@gmail.com</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof-of-work" class="section section--subtle" aria-labelledby="proof-heading">
+      <div class="container">
+        <p class="eyebrow">Public Record</p>
+        <h2 id="proof-heading">Proof of work</h2>
+        <div class="proof-card">
+          <p class="proof-lead">
+            <strong>Kokoro weekly public writing</strong> serves as ongoing public proof of work
+            while Astro remains in private development.
+          </p>
+          <p>
+            Because Astro itself is not yet publicly released, weekly writing under Kokoro documents
+            consistent public thinking over time. Grant reviewers, collaborators, or prospective
+            users who would like links to published issues are welcome to reach out directly by email.
+          </p>
+          <div class="proof-action">
+            <a class="btn btn--secondary" href="mailto:miguel.hidalgo.marketing@gmail.com?subject=Request%20for%20Kokoro%20Writing%20Links">
+              Request Kokoro writing links
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="section" aria-labelledby="waitlist-heading">
+      <div class="container waitlist-layout">
+        <div>
+          <p class="eyebrow">Get in Touch</p>
+          <h2 id="waitlist-heading">Waitlist &amp; inquiries</h2>
+          <p>
+            Interested in Astro for an SMB operations, IT, or AI leadership role, or reviewing
+            Epsilon Labs LLC for a grant or early-stage program? Send a brief note directly by email.
+          </p>
+          <div class="notice-box">
+            <p>
+              <strong>No backend, nothing stored:</strong> Submitting this form does not send data
+              to any server or database. It only opens a pre-filled draft in your own email app so
+              you stay in control of what you send.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="waitlist-form" novalidate>
+            <div class="field">
+              <label for="wl-name">Name</label>
+              <input
+                type="text"
+                id="wl-name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-describedby="wl-name-error"
+              >
+              <span class="field-error" id="wl-name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="wl-email">Email</label>
+              <input
+                type="email"
+                id="wl-email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-describedby="wl-email-error"
+              >
+              <span class="field-error" id="wl-email-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="wl-interest">Interest</label>
+              <span class="field-hint" id="wl-interest-hint">
+                Share whether you are an SMB operations, IT, or AI lead, or reaching out about a grant or program review.
+              </span>
+              <textarea
+                id="wl-interest"
+                name="interest"
+                rows="4"
+                required
+                aria-describedby="wl-interest-hint wl-interest-error"
+              ></textarea>
+              <span class="field-error" id="wl-interest-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Open email draft</button>
+            </div>
+
+            <div id="waitlist-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <p class="fallback-note">
+            Prefer not to use the form? Email directly at
+            <a href="mailto:miguel.hidalgo.marketing@gmail.com?subject=Astro%20Waitlist%20Inquiry">miguel.hidalgo.marketing@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--subtle" aria-label="Privacy and accessibility policies">
+      <div class="container two-col-policies">
+        <div id="privacy" aria-labelledby="privacy-heading">
+          <p class="eyebrow">Data Handling</p>
+          <h2 id="privacy-heading">Privacy</h2>
+          <p>
+            This website is a plain static document designed to collect no personal information.
+          </p>
+          <ul class="policy-list">
+            <li><strong>No analytics or tracking:</strong> There are no tracking scripts, pixels, or behavioral telemetry on this page.</li>
+            <li><strong>No cookies or browser storage:</strong> Nothing is saved in your browser by this site.</li>
+            <li><strong>No data-collection backend:</strong> The waitlist form runs strictly in your browser to compose a <code>mailto:</code> draft.</li>
+            <li><strong>No third-party resource requests:</strong> Styles, icons, and fonts load locally without calling external font or script hosts.</li>
+            <li><strong>Direct email handling:</strong> If you choose to send an email to <code>miguel.hidalgo.marketing@gmail.com</code>, your message is handled solely through standard email correspondence.</li>
+          </ul>
+        </div>
+
+        <div id="accessibility" aria-labelledby="accessibility-heading">
+          <p class="eyebrow">Inclusive Design</p>
+          <h2 id="accessibility-heading">Accessibility</h2>
+          <p>
+            Epsilon Labs LLC aims to meet <strong>WCAG 2.2 Level AA</strong> across this website.
+          </p>
+          <ul class="policy-list">
+            <li><strong>Structure &amp; navigation:</strong> Semantic landmarks, a logical heading outline, and a skip-to-content link support assistive technologies.</li>
+            <li><strong>Keyboard &amp; focus:</strong> All links and form controls are keyboard accessible with high-contrast visible focus indicators and a non-sticky header so focus is never obscured.</li>
+            <li><strong>Contrast &amp; readability:</strong> Color pairings exceed AA contrast thresholds, text scales cleanly, and layouts reflow across narrow and wide viewports down to 320&nbsp;px.</li>
+            <li><strong>Motion preferences:</strong> Reduced-motion settings are respected throughout the stylesheet.</li>
+          </ul>
+          <p style="margin-top: 1.25rem;">
+            If you encounter any accessibility barrier or need this information in another format,
+            please email
+            <a href="mailto:miguel.hidalgo.marketing@gmail.com?subject=Accessibility%20Feedback%20-%20Astro%20Website">miguel.hidalgo.marketing@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p class="footer-entity">Epsilon Labs LLC &middot; Florida</p>
+        <p>
+          Contact: <a href="mailto:miguel.hidalgo.marketing@gmail.com">miguel.hidalgo.marketing@gmail.com</a>
+        </p>
+        <p>
+          Last updated: <time datetime="2026-12-30">December 30, 2026</time>
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#top">Back to top</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#accessibility">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      if (!form) {
+        return;
+      }
+
+      var nameInput = document.getElementById('wl-name');
+      var emailInput = document.getElementById('wl-email');
+      var interestInput = document.getElementById('wl-interest');
+
+      var nameError = document.getElementById('wl-name-error');
+      var emailError = document.getElementById('wl-email-error');
+      var interestError = document.getElementById('wl-interest-error');
+      var statusBox = document.getElementById('waitlist-status');
+
+      var recipient = 'miguel.hidalgo.marketing@gmail.com';
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setFieldError(input, errorEl, message) {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          errorEl.textContent = message;
+        } else {
+          input.removeAttribute('aria-invalid');
+          errorEl.textContent = '';
+        }
+      }
+
+      function clearStatus() {
+        statusBox.className = 'form-status';
+        while (statusBox.firstChild) {
+          statusBox.removeChild(statusBox.firstChild);
+        }
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        clearStatus();
+
+        var nameVal = nameInput.value.trim();
+        var emailVal = emailInput.value.trim();
+        var interestVal = interestInput.value.trim();
+
+        var firstInvalid = null;
+
+        if (!nameVal) {
+          setFieldError(nameInput, nameError, 'Please enter your name.');
+          if (!firstInvalid) {
+            firstInvalid = nameInput;
+          }
+        } else {
+          setFieldError(nameInput, nameError, '');
+        }
+
+        if (!emailVal) {
+          setFieldError(emailInput, emailError, 'Please enter your email address.');
+          if (!firstInvalid) {
+            firstInvalid = emailInput;
+          }
+        } else if (!emailPattern.test(emailVal)) {
+          setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+          if (!firstInvalid) {
+            firstInvalid = emailInput;
+          }
+        } else {
+          setFieldError(emailInput, emailError, '');
+        }
+
+        if (!interestVal) {
+          setFieldError(interestInput, interestError, 'Please briefly describe your interest.');
+          if (!firstInvalid) {
+            firstInvalid = interestInput;
+          }
+        } else {
+          setFieldError(interestInput, interestError, '');
+        }
+
+        if (firstInvalid) {
+          statusBox.className = 'form-status form-status--error';
+          statusBox.textContent = 'Please complete the highlighted fields before opening your email draft.';
+          firstInvalid.focus();
+          return;
+        }
+
+        var subject = 'Astro Waitlist Inquiry — ' + nameVal;
+        var bodyLines = [
+          'Hello Epsilon Labs LLC,',
+          '',
+          'I would like to join the Astro waitlist or connect regarding Astro.',
+          '',
+          'Name: ' + nameVal,
+          'Email: ' + emailVal,
+          'Interest: ' + interestVal
+        ];
+        var body = bodyLines.join('\r\n');
+        var mailtoUrl =
+          'mailto:' +
+          recipient +
+          '?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(body);
+
+        statusBox.className = 'form-status form-status--success';
+        statusBox.appendChild(
+          document.createTextNode(
+            'Your email app should open with a pre-filled draft. Nothing was sent to a server or stored by this site. If no email app opened automatically, use this link: '
+          )
+        );
+
+        var draftLink = document.createElement('a');
+        draftLink.href = mailtoUrl;
+        draftLink.textContent = 'Open pre-filled email draft to ' + recipient;
+        statusBox.appendChild(draftLink);
+        statusBox.appendChild(document.createTextNode('.'));
+
+        window.location.href = mailtoUrl;
+      });
+    })();
+  </script>
+</body>
+</html>
