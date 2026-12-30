@@ -730,9 +730,16 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       max-width: none;
+      overflow-wrap: anywhere;
     }
 
     /* Privacy & Accessibility lists */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
     .policy-list {
       margin: 1rem 0 0;
       padding-left: 1.25rem;
@@ -742,6 +749,7 @@
     .policy-list li {
       margin-bottom: 0.625rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     .policy-list li strong {
@@ -750,6 +758,11 @@
 
     .policy-list li:last-child {
       margin-bottom: 0;
+    }
+
+    #accessibility p,
+    .footer-meta p {
+      overflow-wrap: anywhere;
     }
 
     .two-col-policies {
